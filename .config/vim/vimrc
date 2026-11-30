@@ -63,6 +63,7 @@ cnoremap <A-d> <C-Right><C-W>
 
 set termguicolors
 def ApplyHl(): void
+	hi Comment guifg=#c0c000 gui=NONE cterm=NONE
 	hi ColorColumn guibg=#55392C
 	hi Cursor guifg=fg #gui
 	hi VertSplit guibg=bg

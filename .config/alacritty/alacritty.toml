@@ -57,10 +57,14 @@ bindings = [
 { key = "Space", mods="Control",action = "ToggleViMode" }, #vim abbreviation trigger :? cmd.exe uses <C-M>
 { key = "[", mods="Control",mode="Vi|~Search",action = "ClearSelection" }, #<C-c>
 { key = "[", mods="Control",mode="Search",action = "SearchCancel" }, #<C-c>
-# TODO readline motions for footer_bar
+# TODO readline motions for footer_bar(Search)
+# alacritty does provide searchactions and even <Left><Right><End><Home> doesnt work
 # { key = "Backspace", mods="Control", chars="\u0017" }, #<C-W> for <C-BS>
 # { key = "Backspace", mods="Alt", chars="\u0015" }, #<C-U> for <C-BS>
 # TODO add more onekey motions like +,-
+
+# emacs
+{ key = "A", mods="Control",mode="Vi",action = "First" } # <C-e> is used for scroll
 ]
 
 # https://alacritty.org/config-alacritty-bindings.html
