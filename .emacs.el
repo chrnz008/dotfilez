@@ -23,19 +23,20 @@
 
 ;;misc
 (setq custom-file (locate-user-emacs-file "custom.el"))
+(setq load-prefer-newer t) ;;if forgot to byte-compile-file after changing init
 
 ;; experimental
 (global-completion-preview-mode t)
-(add-hook 'completion-preview-mode-hook
- 		  (lambda ()
- 			(keymap-set completion-preview-active-mode-map "M-n" 'completion-preview-next-candidate)
- 			(keymap-set completion-preview-active-mode-map "M-p" 'completion-preview-prev-candidate)))
+;; these are not the defaults but stupid emacs docs figure them
+(with-eval-after-load 'completion-preview
+  (keymap-set completion-preview-active-mode-map "M-n" #'completion-preview-next-candidate)
+  (keymap-set completion-preview-active-mode-map "M-p" #'completion-preview-prev-candidate))
 
 (when (eq system-type 'windows-nt)
   (setq package-check-signature nil)  ;; disable gpg in win32
   (set-face-attribute 'default nil :family "Consolas" :height 110)
   (set-fontset-font	t 'emoji
-					(font-spec :family "Segoue UI Emoji")
+					(font-spec :family "Segoe UI Emoji")
 					nil 'prepend)
   ;; (set-face-attribute 'variable-pitch nil :family "Segoe UI")
   )
@@ -52,6 +53,7 @@
 	  (burl4 "#8b7355")
 	  (uiblu "#00afff")
 	  (olive "#c0c000")
+	  (uipin "#ff00af") ;;cool byte-compile-file complaining about unused var
 	  )
 (custom-theme-set-faces
  'quiet
@@ -62,6 +64,8 @@
  `(mode-line-active ((t (:foreground ,invis :background "#2c2c2c" :weight bold)))) ;; TODO
  `(mode-line-inactive ((t (:foreground "#636363" :background "#222222" :weight normal))))
  `(vertical-border ((t (:foreground ,dark8 :background ,bg)))) ;; scroll-bar-mode
+ ;; `(show-paren-match ((t (:foreground ,uipin :background ,bg :weight bold)))) ;; show-paren-mode slow af
+ `(show-paren-mismatch ((t (:foreground ,fg :background ,uipin :weight bold))))
 
  ;; syntax groups
  `(elisp-shorthand-font-lock-face ((t (:inherit default))))
@@ -86,13 +90,17 @@
 ;; (setq fancy-splash-image
 ;;       (expand-file-name "images/icons/hicolor/128x128/apps/emacs.png" data-directory))
 
+;; plugins
+;; TODO plugins are slowing down the gui launch
+
 ;; use packages might show byte-compilation errors if packages use older lisp
 (use-package multiple-cursors
   :ensure t
-  :bind ("C-S-c C-S-c" . mc/edit-lines)
-  :bind ("C->" . mc/mark-next-like-this)
-  :bind ("C-<" . mc/mark-previous-like-this)
-  :bind ("C-c C-<" . mc/mark-all-like-this)
+  :defer t
+  :bind (("C-S-c C-S-c" . mc/edit-lines)
+		 ("C->" . mc/mark-next-like-this)
+		 ("C-<" . mc/mark-previous-like-this)
+		 ("C-c C-<" . mc/mark-all-like-this))
   :custom-face
   (mc/cursor-face ((t (:inverse-video nil
 									  :background "#87afd7"
@@ -102,3 +110,6 @@
 ;; markdown-ts-mode lacks the binds
 (use-package markdown-mode
   :ensure t)
+
+;; testing
+(setq-default mode-line-format nil)

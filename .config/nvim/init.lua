@@ -66,6 +66,7 @@ local function apply_highlights()
 		--monosvkem
 		local normal = { bg = "#181818", fg = "#dadada" }
 		if vim.o.background == "dark" then
+			hi(0, "Comment", {fg = "#c0c000"})
 			hi(0, "ColorColumn", { bg = "#55392C" })
 			hi(0, "Cursor", { fg = normal.fg, bg = normal.bg })
 			hi(0, "CursorLineNr", { fg = "#20bbfc", bg = normal.bg, cterm = {} })
@@ -74,8 +75,9 @@ local function apply_highlights()
 			hi(0, "StatusLineNC", { fg = "#636363", bg = "#222222" })
 			hi(0, "WildMenu", { fg = "#00afff", bg = normal.bg })
 			hi(0, "String", { fg = "#5688af", bg = normal.bg, cterm = {} })
-			hi(0, "Type", { fg = "#8b7355" })
+			hi(0, "Type", { fg = "#8b7355" }) -- burlywood4
 			hi(0, "Special", { fg = "#d02b61", bg = "NONE", cterm = {} })
+				hi(0, "Delimiter", {fg="NONE"}) -- subgroup of Special
 			hi(0, "TitleBar", { bg = "#303030" }) --neovide?? TODO
 		else
 			-- TODO
@@ -99,7 +101,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 	pattern = "*",
 	callback = apply_highlights
 })
-vim.cmd.colorscheme("default")
+vim.cmd.colorscheme("quiet")
 
 --cavemens
 --autopairs

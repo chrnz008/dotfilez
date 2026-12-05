@@ -74,6 +74,7 @@ def ApplyHl(): void
 	hi WildMenu guibg=bg
 	hi String guifg=#5688af
 	hi Special guifg=#d02b61
+		hi Delimiter guifg=NONE # subgroup of Special
 	hi Type guifg=#8b7355 #burlywood4
 enddef
 augroup applyHighlights
