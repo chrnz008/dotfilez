@@ -21,7 +21,8 @@ offset = { x = 1, y = 1 }
 # from: https://github.com/vim/colorschemes/blob/master/colortemplate/quiet.colortemplate
 [colors]
 primary = {foreground = "#dadada",background = "#181818"}
-# primary = {foreground = "#dadada",background = "#0e1513"}
+# primary = {foreground = "#b6b6b6",background = "#181818"}
+# primary = {foreground = "#b6b6b6",background = "#000000"}
 cursor = { text = "CellBackground" ,cursor = "#f4f4ff" } #wez
 vi_mode_cursor = { text = "CellBackground" ,cursor = "#cb4b16" } #(diff from matches and vim search)
 search = {
@@ -43,6 +44,8 @@ selection = { text = "CellBackground", background = "#ffaf00" }
 
 [cursor]
 style = {shape="Block",blinking="Never"}
+# style = {shape="Beam",blinking="Never"}
+# style = {shape="Block",blinking="Always"}
 unfocused_hollow = true
 thickness = 0.3 #for search
 
@@ -55,6 +58,7 @@ bindings = [
 { key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
 { key = "K", mods = "Control|Shift", action = "ClearHistory" },
 { key = "Space", mods="Control",action = "ToggleViMode" }, #vim abbreviation trigger :? cmd.exe uses <C-M>
+{ key = "Space", mods="Alt|Control",action = "ToggleViMode" }, #vim abbreviation trigger :? cmd.exe uses <C-M>
 { key = "[", mods="Control",mode="Vi|~Search",action = "ClearSelection" }, #<C-c>
 { key = "[", mods="Control",mode="Search",action = "SearchCancel" }, #<C-c>
 # TODO readline motions for footer_bar(Search)

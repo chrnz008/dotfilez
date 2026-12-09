@@ -15,10 +15,9 @@ using win32\caps.reg instead of win32\ahk\hhkb.ahk it is slightly modifed from s
 - may need to define t_SR for linux console and need (t_SI and t_EI) for t_SR to work
 
 # alacritty
-- [ ] get rid of win32.toml alacritty (or just ignore it in *ix systems)
+- [X] get rid of win32.toml alacritty (or just ignore it in *ix systems)
 - (font to use consolas looks good with offset={x=1,y=1} like gvim)
-> [!NOTE]  
-> the cursor flicker is not happening in powershell??
+- the cursor flicker is not happening in powershell?? (NO it still happens)
 
 ## todo
 - [.] start using a script to autoinstall (or complete [hedwig](https://github.com/chrnz008/hedwig))

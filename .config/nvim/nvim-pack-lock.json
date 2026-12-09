@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "auto-pairs": {
-      "rev": "39f06b873a8449af8ff6a3eee716d3da14d63a76",
-      "src": "https://github.com/jiangmiao/auto-pairs"
-    },
     "filepicker.vim": {
       "rev": "5729c21865dfe63d6a72aa46d6ede3286ab2e822",
       "src": "https://github.com/Konfekt/filepicker.vim"
@@ -16,21 +12,9 @@
       "rev": "2d18f9792e24fe9a493096536b6d426e194027a0",
       "src": "https://github.com/chrnz008/gruber.vim"
     },
-    "mason-lspconfig.nvim": {
-      "rev": "7adc933dabcc7c86ae6b07aff7ee68eac398491f",
-      "src": "https://github.com/mason-org/mason-lspconfig.nvim"
-    },
-    "mason.nvim": {
-      "rev": "44d1e90e1f66e077268191e3ee9d2ac97cc18e65",
-      "src": "https://github.com/mason-org/mason.nvim"
-    },
     "nvim-lspconfig": {
       "rev": "e7ca2c95ba316a8b846d3f3546d407908c5c4ccb",
       "src": "https://github.com/neovim/nvim-lspconfig"
-    },
-    "nvim-treesitter": {
-      "rev": "7caec274fd19c12b55902a5b795100d21531391f",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "vim-surround": {
       "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",

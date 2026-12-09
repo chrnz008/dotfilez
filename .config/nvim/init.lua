@@ -39,8 +39,8 @@ vim.keymap.set('c', '<A-b>', '<C-Left>')
 vim.keymap.set('c', '<A-f>', '<C-Right>')
 vim.keymap.set('c', '<A-d>', '<C-Right><C-w>')
 
-vim.keymap.set('t', '>', '')
-vim.keymap.set('t', '<c-w>', '')
+-- vim.keymap.set('t', '>', '')
+-- vim.keymap.set('t', '<c-w>', '')
 
 --zed
 local tognum = function()
@@ -66,7 +66,7 @@ local function apply_highlights()
 		--monosvkem
 		local normal = { bg = "#181818", fg = "#dadada" }
 		if vim.o.background == "dark" then
-			hi(0, "Comment", {fg = "#c0c000"})
+			hi(0, "Comment", { fg = "#c0c000" })
 			hi(0, "ColorColumn", { bg = "#55392C" })
 			hi(0, "Cursor", { fg = normal.fg, bg = normal.bg })
 			hi(0, "CursorLineNr", { fg = "#20bbfc", bg = normal.bg, cterm = {} })
@@ -77,7 +77,7 @@ local function apply_highlights()
 			hi(0, "String", { fg = "#5688af", bg = normal.bg, cterm = {} })
 			hi(0, "Type", { fg = "#8b7355" }) -- burlywood4
 			hi(0, "Special", { fg = "#d02b61", bg = "NONE", cterm = {} })
-				hi(0, "Delimiter", {fg="NONE"}) -- subgroup of Special
+			hi(0, "Delimiter", { fg = "NONE" }) -- subgroup of Special
 			hi(0, "TitleBar", { bg = "#303030" }) --neovide?? TODO
 		else
 			-- TODO
@@ -105,9 +105,15 @@ vim.cmd.colorscheme("quiet")
 
 --cavemens
 --autopairs
--- vim.keymap.set(0, 'i','(<CR>', '(<CR>)<Esc>O')
--- vim.keymap.set(0, 'i','[<CR>', '[<CR>]<Esc>O')
--- vim.keymap.set(0, 'i','{<CR>', '{<CR>}<Esc>O')
+vim.keymap.set('i', '(<CR>', '(<CR>)<Esc>O')
+vim.keymap.set('i', '[<CR>', '[<CR>]<Esc>O')
+vim.keymap.set('i', '{<CR>', '{<CR>}<Esc>O')
+
+--misc
+vim.api.nvim_create_autocmd("TermOpen", {
+	pattern = "*",
+	command = "startinsert"
+})
 
 if vim.fn.executable("yazi") then
 	vim.g.loaded_netrw = 0
@@ -125,10 +131,6 @@ vim.pack.add({
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/Konfekt/filepicker.vim',
 	'https://github.com/chrnz008/gruber.vim',
-	'https://github.com/jiangmiao/auto-pairs', --test
-	'https://github.com/mason-org/mason.nvim',
-	'https://github.com/mason-org/mason-lspconfig.nvim',
-	'https://github.com/nvim-treesitter/nvim-treesitter',
 	'https://github.com/tpope/vim-surround',
 	'https://github.com/lewis6991/gitsigns.nvim',
 
@@ -170,13 +172,6 @@ end
 
 --plug spec
 
-require("nvim-treesitter").setup({
-	ensure_installed = { "cpp", "rust" },
-	highlight = { enable = true },
-	indent = { enable = true },
-})
-
--- LSP
 --enable-lsp-server
 vim.lsp.enable({ 'clangd', 'lua_ls', 'rust_analyzer' }) --mason-lspconfig
 
@@ -203,16 +198,13 @@ vim.lsp.document_color.enable(true, nil, { style = '●' })
 -- vim.lsp.inlay_hint.enable(true)
 
 -- vim.diagnostic.config({
-	-- virtual_lines = true
-	-- virtual_lines = {
-	-- Only show virtual line diagnostics for the current cursor line
-	-- current_line = true
-	-- }
+-- 	virtual_lines = true
+-- 	virtual_lines = {
+-- 	Only show virtual line diagnostics for the current cursor line
+-- 	current_line = true
+-- 	}
 -- })
 
 
 vim.g.no_filepicker_maps = 1 -- unmap the default
 vim.keymap.set('n', '<leader>e', '<Plug>(FilePicker)')
-
-require("mason").setup()
-require("mason-lspconfig").setup()

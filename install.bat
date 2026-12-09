@@ -8,6 +8,9 @@ mklink /D "%APPDATA%\alacritty" "%~dp0.config\alacritty"
 REM vim
 mklink /D "%USERPROFILE%\vimfiles" "%~dp0.config\vim"
 
+REM nvim
+mklink /D "%LOCALAPPDATA%\nvim" "%~dp0.config\nvim"
+
 REM yazi
 mklink /D "%APPDATA%\yazi\config" "%~dp0.config\yazi"
 
