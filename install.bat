@@ -2,6 +2,10 @@
 
 setlocal
 
+REM powershell
+if not exist "%USERPROFILE%\Documents\WindowsPowerShell" md "%USERPROFILE%\Documents\WindowsPowerShell"
+mklink "%USERPROFILE%\Documents\WindowsPowerShell\profile.ps1" "%~dp0win32\profile.ps1"
+
 REM alacritty
 mklink /D "%APPDATA%\alacritty" "%~dp0.config\alacritty"
 
@@ -22,5 +26,4 @@ curl -fLO "%wtabsurl%" --output-dir "%shell.startup%"
 
 REM TODO
 REM caps.reg
-REM ahk to shell:startup
 endlocal

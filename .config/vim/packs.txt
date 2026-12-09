@@ -7,6 +7,9 @@
 ; https://github.com/Konfekt/filepicker.vim
 https://github.com/chrnz008/gruber.vim
 https://github.com/tpope/vim-surround
+https://github.com/tpope/vim-unimpaired
+https://github.com/junegunn/vim-easy-align
+https://github.com/mg979/vim-visual-multi
 
 ; opt
 ; url followed by opt string are considered opt plugins

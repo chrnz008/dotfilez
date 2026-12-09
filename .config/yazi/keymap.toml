@@ -1,7 +1,7 @@
 [mgr]
 
 # for some reason Q is not working in alacritty win32
-# FIXME and not only that it happens with every shift+ combo
+# FIXME and not only that it happens with every shift+ combo from 26.8.15 onwards
 append_keymap = [
 { on = "<C-w>",     run = "quit --no-cwd-file", desc = "Quit without outputting cwd-file" },
 ]
