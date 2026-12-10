@@ -1,19 +1,19 @@
 {
   "plugins": {
     "filepicker.vim": {
-      "rev": "5729c21865dfe63d6a72aa46d6ede3286ab2e822",
+      "rev": "0f9cd821018d8edc9ff3a50e769407f338ca8a4c",
       "src": "https://github.com/Konfekt/filepicker.vim"
     },
     "gitsigns.nvim": {
-      "rev": "8d82c240f190fc33723d48c308ccc1ed8baad69d",
+      "rev": "c932f605baf74156ecfd2f6de4e498cdb815e310",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "gruber.vim": {
-      "rev": "2d18f9792e24fe9a493096536b6d426e194027a0",
+      "rev": "a77aff02a28c3ff70b3e4ac07ab7a74dc3ab4dbc",
       "src": "https://github.com/chrnz008/gruber.vim"
     },
     "nvim-lspconfig": {
-      "rev": "e7ca2c95ba316a8b846d3f3546d407908c5c4ccb",
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "vim-surround": {

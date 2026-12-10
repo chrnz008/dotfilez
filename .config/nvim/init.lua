@@ -1,6 +1,7 @@
 vim.g.mapleader = " "
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "number"
+vim.opt.fillchars = "msgsep:┈"
 vim.o.guicursor = "r-cr:hor20" --using opt messing append?
 vim.opt.ignorecase = true
 vim.opt.laststatus = 0
@@ -59,6 +60,7 @@ local function apply_highlights()
 	local hi = vim.api.nvim_set_hl
 	if coloname == "quiet" or coloname == "wildcharm" or coloname == "slate" or coloname == "habamax" then
 		hi(0, "VertSplit", { bg = "NONE" })
+		hi(0, "MsgSeparator", { bg = "NONE" })
 	end
 	if coloname == 'quiet' then
 		--this are stripped see https://github.com/neutaaaaan/monosvkem
@@ -118,18 +120,14 @@ vim.api.nvim_create_autocmd("TermOpen", {
 if vim.fn.executable("yazi") then
 	vim.g.loaded_netrw = 0
 	vim.g.loaded_netrwPlugin = 0
+else
+	vim.keymap.set("n", "<leader>e", "<Plug>(nvim-dir-up)")
 end
 
-vim.api.nvim_create_user_command("PackClean", function()
-	vim.pack.del(vim.iter(vim.pack.get())
-		:filter(function(x) return not x.active end)
-		:map(function(x) return x.spec.name end)
-		:totable())
-end, {})
 vim.pack.add({
 
 	'https://github.com/neovim/nvim-lspconfig',
-	'https://github.com/Konfekt/filepicker.vim',
+	'https://github.com/Konfekt/filepicker.vim', -- trying dir.lua
 	'https://github.com/chrnz008/gruber.vim',
 	'https://github.com/tpope/vim-surround',
 	'https://github.com/lewis6991/gitsigns.nvim',
