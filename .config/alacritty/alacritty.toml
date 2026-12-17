@@ -21,7 +21,8 @@ offset = { x = 1, y = 1 }
 
 # from: https://github.com/vim/colorschemes/blob/master/colortemplate/quiet.colortemplate
 [colors]
-primary = {foreground = "#dadada",background = "#181818"}
+# primary = {foreground = "#d8d8d8",background = "#181818"} -default
+# primary = {foreground = "#dadada",background = "#181818"}
 # primary = {foreground = "#b6b6b6",background = "#181818"}
 # primary = {foreground = "#b6b6b6",background = "#000000"}
 cursor = { text = "CellBackground" ,cursor = "#f4f4ff" } #wez

@@ -4,7 +4,8 @@ Set-PSReadLineOption -EditMode Emacs
 # Varialbes
 $Env:EDITOR = "notepad" #lmao who uses line editors anyways
 # $VISUAL has higher preference over $EDITOR
-$Env:VISUAL = "nvim" 
+$Env:VISUAL = "nvim"
+# $Env:VISUAL = "vim"
 
 # Aliases
 Set-Alias -Name vi -Value vim

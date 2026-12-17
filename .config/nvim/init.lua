@@ -52,16 +52,20 @@ end
 vim.keymap.set('n', '<c-;>', tognum)     -- <c-w> neovide only
 vim.keymap.set('n', '<leader>;', tognum) -- <c-w> neovide only
 
+local sort = function()
+	vim.cmd("'[,']sort")
+end
+vim.o.operatorfunc = sort
+
 require('vim._core.ui2').enable()
 
 --halfbaked
 local function apply_highlights()
 	local coloname = vim.g.colors_name
 	local hi = vim.api.nvim_set_hl
-	if coloname == "quiet" or coloname == "wildcharm" or coloname == "slate" or coloname == "habamax" then
-		hi(0, "VertSplit", { bg = "NONE" })
-		hi(0, "MsgSeparator", { bg = "NONE" })
-	end
+	-- global overrides
+	hi(0, "VertSplit", { bg = "NONE" })
+	hi(0, "MsgSeparator", { bg = "NONE" })
 	if coloname == 'quiet' then
 		--this are stripped see https://github.com/neutaaaaan/monosvkem
 		--opend a issue for cursors
@@ -73,6 +77,7 @@ local function apply_highlights()
 			hi(0, "Cursor", { fg = normal.fg, bg = normal.bg })
 			hi(0, "CursorLineNr", { fg = "#20bbfc", bg = normal.bg, cterm = {} })
 			hi(0, "Normal", { bg = normal.bg, cterm = {} })
+			hi(0, "NormalFloat", { bg = "NvimDarkGrey1" })
 			hi(0, "StatusLine", { fg = "#a8a8a8", bg = "#2c2c2c", bold = true })
 			hi(0, "StatusLineNC", { fg = "#636363", bg = "#222222" })
 			hi(0, "WildMenu", { fg = "#00afff", bg = normal.bg })
@@ -92,6 +97,10 @@ local function apply_highlights()
 	elseif coloname == 'default' then
 		if vim.o.bg == 'dark' then
 			hi(0, "Normal", { bg = "#181818" })
+			hi(0, "Tabline", { link = "StatusLineNC" })
+			hi(0, "TablineFill", { link = "Normal" })
+			-- hi(0, "TablineSel", { bold = true, fg = "NvimLightGrey2", bg = "NvimDarkGrey4" })
+			hi(0, "TablineSel", { link = "StatusLine" })
 		end
 	end
 	hi(0, "Added", { fg = "LimeGreen" })
@@ -110,6 +119,8 @@ vim.cmd.colorscheme("quiet")
 vim.keymap.set('i', '(<CR>', '(<CR>)<Esc>O')
 vim.keymap.set('i', '[<CR>', '[<CR>]<Esc>O')
 vim.keymap.set('i', '{<CR>', '{<CR>}<Esc>O')
+vim.keymap.set('i', '[;', '[<CR>];<Esc>O')
+vim.keymap.set('i', '{;', '{<CR>};<Esc>O')
 
 --misc
 vim.api.nvim_create_autocmd("TermOpen", {

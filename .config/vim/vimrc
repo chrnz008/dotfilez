@@ -7,6 +7,8 @@ syntax on
 
 packadd! comment
 packadd! nohlsearch
+packadd! helptoc
+nnoremap gO <Cmd>HelpToc<CR>
 
 if has("win32")
 	set guicursor=a:block-blinkon0,r-cr:hor20
@@ -63,6 +65,7 @@ cnoremap <A-d> <C-Right><C-W>
 
 set termguicolors
 def ApplyHl(): void
+	if g:colors_name == 'quiet'
 	hi Comment guifg=#c0c000 gui=NONE cterm=NONE
 	hi ColorColumn guibg=#55392C
 	hi Cursor guifg=fg #gui
@@ -76,12 +79,16 @@ def ApplyHl(): void
 	hi Special guifg=#d02b61
 		hi Delimiter guifg=NONE # subgroup of Special
 	hi Type guifg=#8b7355 #burlywood4
+	elseif g:colors_name == "novum"
+		hi Normal guibg=#181818
+		hi! link TabLine StatusLineNC
+		hi! link TabLineFill Normal
+		hi! link TabLineSel StatusLine
+	endif
 enddef
 augroup applyHighlights
 autocmd ColorScheme * {
-	if g:colors_name == 'quiet'
 		ApplyHl()
-	endif
 }
 augroup END
 colorscheme quiet
@@ -91,6 +98,13 @@ colorscheme quiet
 inoremap (<CR> (<CR>)<Esc>O
 inoremap [<CR> [<CR>]<Esc>O
 inoremap {<CR> {<CR>}<Esc>O
+inoremap [; [<CR>];<Esc>O
+inoremap {; {<CR>};<Esc>O
+
+def Sort(type: string)
+	:'[,']sort
+enddef
+set operatorfunc=Sort
 
 g:loaded_getscript = 1
 g:loaded_getscriptPlugin = 1

@@ -55,32 +55,32 @@
 	  (olive "#c0c000")
 	  (uipin "#ff00af") ;;cool byte-compile-file complaining about unused var
 	  )
-(custom-theme-set-faces
- 'quiet
- `(default ((t (:foreground ,fg :background ,bg))))
- `(isearch ((t (:foreground ,bg :background ,amber))))
- `(lazy-highlight ((t (:foreground ,bg :background ,uiblu))))
- `(region ((t (:foreground ,bg :background ,amber))))
- `(mode-line-active ((t (:foreground ,invis :background "#2c2c2c" :weight bold)))) ;; TODO
- `(mode-line-inactive ((t (:foreground "#636363" :background "#222222" :weight normal))))
- `(vertical-border ((t (:foreground ,dark8 :background ,bg)))) ;; scroll-bar-mode
- ;; `(show-paren-match ((t (:foreground ,uipin :background ,bg :weight bold)))) ;; show-paren-mode slow af
- `(show-paren-mismatch ((t (:foreground ,fg :background ,uipin :weight bold))))
+  (custom-theme-set-faces
+   'quiet
+   `(default ((t (:foreground ,fg :background ,bg))))
+   `(isearch ((t (:foreground ,bg :background ,amber))))
+   `(lazy-highlight ((t (:foreground ,bg :background ,uiblu))))
+   `(region ((t (:foreground ,bg :background ,amber))))
+   `(mode-line-active ((t (:foreground ,invis :background "#2c2c2c" :height 0.75 :weight bold)))) ;; TODO
+   `(mode-line-inactive ((t (:foreground "#636363" :background "#222222" :weight normal))))
+   `(vertical-border ((t (:foreground ,dark8 :background ,bg)))) ;; scroll-bar-mode
+   ;; `(show-paren-match ((t (:foreground ,uipin :background ,bg :weight bold)))) ;; show-paren-mode slow af
+   `(show-paren-mismatch ((t (:foreground ,fg :background ,uipin :weight bold))))
 
- ;; syntax groups
- `(elisp-shorthand-font-lock-face ((t (:inherit default))))
- `(font-lock-builtin-face ((t (:inherit default))))
- ;; `(font-lock-comment-face  ((t (:foreground ,dark8 :weight bold))))
- `(font-lock-comment-face  ((t (:foreground ,olive ))))
- `(font-lock-constant-face ((t (:inherit default))))
- `(font-lock-function-name-face ((t (:inherit default))))
- `(font-lock-keyword-face ((t (:inherit default))))
- `(font-lock-property-name-face ((t (:inherit default))))
- `(font-lock-string-face ((t (:foreground ,moblu))))
- `(font-lock-type-face ((t (:foreground ,burl4))))
- `(font-lock-variable-name-face ((t (:inherit default))))
- )
-)
+   ;; syntax groups
+   `(elisp-shorthand-font-lock-face ((t (:inherit default))))
+   `(font-lock-builtin-face ((t (:inherit default))))
+   ;; `(font-lock-comment-face  ((t (:foreground ,dark8 :weight bold))))
+   `(font-lock-comment-face  ((t (:foreground ,olive ))))
+   `(font-lock-constant-face ((t (:inherit default))))
+   `(font-lock-function-name-face ((t (:inherit default))))
+   `(font-lock-keyword-face ((t (:inherit default))))
+   `(font-lock-property-name-face ((t (:inherit default))))
+   `(font-lock-string-face ((t (:foreground ,moblu))))
+   `(font-lock-type-face ((t (:foreground ,burl4))))
+   `(font-lock-variable-name-face ((t (:inherit default))))
+   )
+  )
 (provide-theme 'quiet)
 (enable-theme 'quiet)
 
@@ -112,4 +112,6 @@
   :ensure t)
 
 ;; testing
+;; (setq-default header-line-format mode-line-format) ;https://www.reddit.com/r/emacs/s/2sJybNoxvG
+;; (set-face-attribute 'header-line nil :height 0.75) ;;using in 0. notation passes relative height
 (setq-default mode-line-format nil)
