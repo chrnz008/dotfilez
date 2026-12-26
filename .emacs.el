@@ -24,6 +24,7 @@
 ;;misc
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (setq load-prefer-newer t) ;;if forgot to byte-compile-file after changing init
+;; TODO do i need load-prefer-newer to early-init.el ??
 
 ;; experimental
 (global-completion-preview-mode t)
@@ -54,6 +55,7 @@
 	  (uiblu "#00afff")
 	  (olive "#c0c000")
 	  (uipin "#ff00af") ;;cool byte-compile-file complaining about unused var
+	  (uteal "#00ffaf")
 	  )
   (custom-theme-set-faces
    'quiet
@@ -80,6 +82,12 @@
    `(font-lock-type-face ((t (:foreground ,burl4))))
    `(font-lock-variable-name-face ((t (:inherit default))))
    )
+  ;; custom defined faces
+  (defface todo-face
+	`((t :foreground ,bg :background ,uteal :weight bold ))
+	"face for wodo keywords."
+	:group 'cman-face
+	)
   )
 (provide-theme 'quiet)
 (enable-theme 'quiet)
@@ -90,8 +98,29 @@
 ;; (setq fancy-splash-image
 ;;       (expand-file-name "images/icons/hicolor/128x128/apps/emacs.png" data-directory))
 
+;; cavemens
+;; getting prefix key issues TODO
+;; (keymap-global-set "( RET" "( RET RET ) C-p TAB")
+
+;; Tree-sitter
+(setopt treesit-enabled-modes t) ;; maps default major-modes to ts ones
+;; can also enable specific modes by passing a quoted list instead of t
+;; (setq treesit-enabled-modes '(c-ts-mode  c++-ts-mode  rust-ts-mode))
+;; (mapc #'treesit-ensure-installed '(c cpp)) ;; needs a recipe TODO
+(setq-default c-ts-indent-offset 4)
+(setq-default html-ts-indent-offset 4)
+;; TODO make indent-offset of ts-modes respect tab-width
+
 ;; plugins
 ;; TODO plugins are slowing down the gui launch
+
+;; builtin
+;; https://rahuljuliato.com/posts/markdown-ts-mode-emacs-31
+(use-package markdown-ts-mode
+  :ensure nil ;; builtin
+  :mode ("\\.md\\'" "\\.mdx\\'" "\\.markdown\\'")
+  :config
+  (require 'markdown-ts-mode-x))
 
 ;; use packages might show byte-compilation errors if packages use older lisp
 (use-package multiple-cursors
@@ -107,11 +136,22 @@
 									  :foreground "#181818"))))
   )
 
-;; markdown-ts-mode lacks the binds
-(use-package markdown-mode
-  :ensure t)
-
 ;; testing
 ;; (setq-default header-line-format mode-line-format) ;https://www.reddit.com/r/emacs/s/2sJybNoxvG
 ;; (set-face-attribute 'header-line nil :height 0.75) ;;using in 0. notation passes relative height
-(setq-default mode-line-format nil)
+(setq-default mode-line-format nil) ;; this doesnt show horizontal splits look into windowdividers
+(window-divider-mode t)
+(setopt window-divider-default-places 'bottom-only)
+(setopt window-divider-default-bottom-width 2)
+
+;; highilight TODO:, FIXME: etc
+;; (if (facep 'todo-face)
+;; 	nil
+;;   (defface todo-face
+;; 	'((t :inherit font-lock-warning-face))
+;; 	"if undefined use warning-face"))
+(add-hook 'after-change-major-mode-hook
+		  (lambda ()
+			(font-lock-add-keywords
+			 nil
+			 '(("\\<\\(FIXME\\|TODO\\|XXX\\)" 1 'todo-face prepend)))))

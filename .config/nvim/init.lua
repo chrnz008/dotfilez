@@ -102,6 +102,9 @@ local function apply_highlights()
 			-- hi(0, "TablineSel", { bold = true, fg = "NvimLightGrey2", bg = "NvimDarkGrey4" })
 			hi(0, "TablineSel", { link = "StatusLine" })
 		end
+	elseif coloname == "slate" then
+		hi(0, "CurSearch", { link = "IncSearch" })
+		hi(0, "TablineFill", { link = "Normal" })
 	end
 	hi(0, "Added", { fg = "LimeGreen" })
 	hi(0, "Changed", { fg = "DodgerBlue" })
@@ -129,8 +132,8 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 if vim.fn.executable("yazi") then
-	vim.g.loaded_netrw = 0
-	vim.g.loaded_netrwPlugin = 0
+	-- vim.g.loaded_netrw = 0 -- TODO netrw is not loaded anymore
+	-- vim.g.loaded_netrwPlugin = 0
 else
 	vim.keymap.set("n", "<leader>e", "<Plug>(nvim-dir-up)")
 end
@@ -184,11 +187,14 @@ end
 --enable-lsp-server
 vim.lsp.enable({ 'clangd', 'lua_ls', 'rust_analyzer' }) --mason-lspconfig
 
-vim.keymap.set('n', '<leader>lf', vim.lsp.buf.format)   --or use gq
+vim.keymap.set('n', 'grf', vim.lsp.buf.format)          --or use gq
 vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
-			diagnostics = { globals = { "vim" } },
+			-- diagnostics = { globals = { "vim" } },
+			workspace = {
+				library = vim.api.nvim_get_runtime_file("", true)
+			}
 		}
 	},
 })
@@ -196,7 +202,7 @@ vim.lsp.config("lua_ls", {
 -- autocompletion
 vim.api.nvim_create_autocmd('LspAttach', {
 	callback = function(ev)
-		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
 		if client:supports_method('textDocument/completion') then
 			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = false })
 		end
@@ -217,3 +223,6 @@ vim.lsp.document_color.enable(true, nil, { style = '●' })
 
 vim.g.no_filepicker_maps = 1 -- unmap the default
 vim.keymap.set('n', '<leader>e', '<Plug>(FilePicker)')
+
+-- TODO the buffer local omnifunc is getting overrided by syntax
+vim.go.completefunc=vim.lsp.omnifunc -- not working

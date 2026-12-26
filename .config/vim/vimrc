@@ -18,6 +18,7 @@ set background=dark #for ix boxes
 set belloff=all
 set completeopt+=popup #override preview
 set completepopup=align:menu,border:off #,highlight:Folded
+set completeslash=slash #use/ for <C-x><C-f> (win32 only)
 set fillchars=vert:│
 set hlsearch
 set ignorecase
@@ -31,6 +32,11 @@ set smartcase
 set smarttab
 set tabstop=4 #ucan set sw=0 to inherit from ts
 
+# unbound keys in vim (<C-\><C-N>, <C-\><C-G> are reserved)
+# n_ : \ <C-k> <C-_> <C-@> <C-S> <C-\>() <S-Tab>
+# v_ : Q {n_} <S-Tab>
+# i_ : <C-b> <C-l> <C-f>(except cinkeys) <C-s> <S-Tab> <C-\>(a-z){reserved}
+# c_ : <C-@> <C-S> <C-X> <C-Z> <C-\>()
 g:mapleader = " "
 nnoremap <leader>w <Cmd>update<CR>
 nnoremap <leader>te :tabe<space>
@@ -66,32 +72,40 @@ cnoremap <A-d> <C-Right><C-W>
 set termguicolors
 def ApplyHl(): void
 	if g:colors_name == 'quiet'
-	hi Comment guifg=#c0c000 gui=NONE cterm=NONE
-	hi ColorColumn guibg=#55392C
-	hi Cursor guifg=fg #gui
-	hi VertSplit guibg=bg
-	hi Normal guibg=#181818
-	hi SpecialKey guifg=#4f5258 #novum
-	hi StatusLine guifg=#a8a8a8 guibg=#2c2c2c
-	hi StatusLineNC guifg=#222222 guibg=#636363
-	hi WildMenu guibg=bg
-	hi String guifg=#5688af
-	hi Special guifg=#d02b61
+		hi Comment guifg=#c0c000 gui=NONE cterm=NONE
+		hi ColorColumn guibg=#55392C
+		hi Cursor guifg=fg #gui
+		hi VertSplit guibg=bg
+		hi Normal guibg=#181818
+		hi SpecialKey guifg=#4f5258 #novum
+		hi StatusLine guifg=#a8a8a8 guibg=#2c2c2c
+		hi StatusLineNC guifg=#222222 guibg=#636363
+		hi WildMenu guibg=bg
+		hi String guifg=#5688af
+		hi Special guifg=#d02b61
 		hi Delimiter guifg=NONE # subgroup of Special
-	hi Type guifg=#8b7355 #burlywood4
+		hi Type guifg=#8b7355 #burlywood4
 	elseif g:colors_name == "novum"
 		hi Normal guibg=#181818
 		hi! link TabLine StatusLineNC
 		hi! link TabLineFill Normal
 		hi! link TabLineSel StatusLine
+	elseif g:colors_name == "slate"
+		hi! link CurSearch IncSearch
+		hi! link TabLineFill Normal
 	endif
 enddef
 augroup applyHighlights
-autocmd ColorScheme * {
+	autocmd ColorScheme * {
 		ApplyHl()
-}
+	}
 augroup END
 colorscheme quiet
+if has("patch-9.2.1394") && !has("gui_running")
+	# https://github.com/vim/vim/issues/22155#issuecomment-7604832434
+	set notgc t_Co=256
+	colo novum #ovverides no cterm
+endif
 
 #cavemens
 #autopairs
@@ -188,6 +202,9 @@ if has("gui_running")
 endif
 
 if exists('$ALACRITTY_LOG') && has('win32')
+
+	&t_8u = "\e[58:2::%lu:%lu:%lum"
+
 	#alacritty inserting <char>+<Alt-char>
 	cnoremap <A-b> <BS><C-Left>
 	cnoremap <A-f> <BS><C-Right>

@@ -21,10 +21,11 @@ offset = { x = 1, y = 1 }
 
 # from: https://github.com/vim/colorschemes/blob/master/colortemplate/quiet.colortemplate
 [colors]
-# primary = {foreground = "#d8d8d8",background = "#181818"} -default
+# primary = {foreground = "#d8d8d8",background = "#181818"} #default
 # primary = {foreground = "#dadada",background = "#181818"}
 # primary = {foreground = "#b6b6b6",background = "#181818"}
 # primary = {foreground = "#b6b6b6",background = "#000000"}
+# primary = {foreground = "#e0e2ea",background = "#14161b"} #neovim
 cursor = { text = "CellBackground" ,cursor = "#f4f4ff" } #wez
 vi_mode_cursor = { text = "CellBackground" ,cursor = "#cb4b16" } #(diff from matches and vim search)
 search = {
